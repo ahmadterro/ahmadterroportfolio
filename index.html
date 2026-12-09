@@ -773,12 +773,126 @@
   }
 </style>
 
+
+<!-- NEW: agency sections (added, portfolio styles above are unchanged) -->
+<style>
+  .how-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; max-width: 1240px; }
+  .how-intro { font-size: 17px; font-weight: 300; line-height: 1.75; color: var(--ink-soft); max-width: 520px; margin-bottom: 36px; }
+  .who-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .who-tags span { border: 1px solid var(--gold); padding: 8px 16px; font-size: 13px; color: var(--ink); }
+  .how-steps { display: grid; gap: 26px; }
+  .how-step { border-left: 2px solid var(--gold); padding-left: 20px; }
+  .how-step small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .how-step h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .how-step p { font-size: 14px; font-weight: 300; line-height: 1.65; color: var(--ink-soft); margin-top: 4px; }
+  .month-cal { background: var(--hero-bg); color: var(--hero-fg); padding: 28px; border: 1px solid rgba(184,154,94,.45); }
+  .month-cal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .month-cal-head strong { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; }
+  .month-cal-head small { color: var(--hero-muted); font-size: 12px; letter-spacing: .08em; }
+  .mc-days, .mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .mc-days div { font-size: 10px; color: var(--hero-muted); text-align: center; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 4px; }
+  .mc-grid div { aspect-ratio: 1 / 1.05; border: 1px solid rgba(255,255,255,.1); padding: 6px; font-size: 12px; display: flex; flex-direction: column; justify-content: space-between; color: var(--hero-muted); }
+  .mc-grid .r { background: var(--hero-gold); border-color: var(--hero-gold); color: #0d0d0d; }
+  .mc-grid .k { border-color: rgba(200,169,106,.55); color: var(--hero-fg); }
+  .mc-grid .s { background: var(--hero-fg); border-color: var(--hero-fg); color: #0d0d0d; }
+  .mc-grid .x { visibility: hidden; }
+  .mc-grid i { font-style: normal; font-weight: 500; font-size: 11px; line-height: 1.1; }
+  .mc-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px; font-size: 12px; color: var(--hero-muted); }
+  .mc-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; background: var(--d); border: 1px solid var(--b, var(--d)); }
+  .packages-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--line); max-width: 1100px; }
+  .package-card { background: var(--paper); padding: 48px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .package-card.dark { background: var(--hero-bg); color: var(--hero-fg); }
+  .package-tag { font-size: 10px; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+  .package-card.dark .package-tag { color: var(--hero-gold); }
+  .package-name { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 700; }
+  .package-price { font-family: 'Playfair Display', Georgia, serif; font-size: 54px; font-weight: 900; line-height: 1; }
+  .package-price small { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--ink-soft); }
+  .package-card.dark .package-price small, .package-card.dark .package-for { color: var(--hero-muted); }
+  .package-card ul { list-style: none; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .package-card.dark ul { border-color: rgba(255,255,255,.12); }
+  .package-card li { padding-left: 24px; position: relative; font-weight: 300; font-size: 16px; }
+  .package-card li::before { content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 1.5px; background: var(--gold); }
+  .package-for { font-size: 14px; font-weight: 300; color: var(--ink-soft); margin-top: auto; }
+  .package-btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--ink); color: var(--paper); text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; transition: background .2s; }
+  .package-card.dark .package-btn { background: var(--hero-gold); color: #0d0d0d; }
+  .package-btn:hover { background: var(--gold); color: #0d0d0d; }
+  .packages-note { margin-top: 28px; font-size: 14px; font-weight: 300; color: var(--ink-soft); max-width: 720px; }
+  @media (max-width: 900px) {
+    .how-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  }
+  @media (max-width: 700px) {
+    .packages-grid { grid-template-columns: minmax(0, 1fr); }
+    .package-card { padding: 36px 24px; }
+    .month-cal { padding: 16px; }
+    .mc-days, .mc-grid { gap: 3px; }
+    .mc-grid div { padding: 3px; }
+    .mc-grid i { font-size: 9px; }
+  }
+</style>
+
+<!-- NEW: work samples -->
+<style>
+  .work-tabs { display: flex; gap: 28px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .work-tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 12px; margin-bottom: -1px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; }
+  .work-tab[aria-selected="true"] { color: var(--ink); border-color: var(--gold); }
+  .work-tab span { color: var(--gold); margin-left: 6px; }
+  .work-intro { font-size: 17px; font-weight: 300; line-height: 1.75; color: var(--ink-soft); max-width: 600px; margin-bottom: 28px; }
+  .work-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .reel-tile { position: relative; aspect-ratio: 9 / 16; background: var(--hero-bg); border: 1px solid rgba(184,154,94,.45); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; color: var(--hero-fg); text-decoration: none; transition: transform .2s, border-color .2s; }
+  .reel-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 70% 20%, rgba(184,154,94,.18), transparent 60%); }
+  .reel-tile.has-thumb::before { background: linear-gradient(to bottom, rgba(13,13,13,.55) 0%, rgba(13,13,13,0) 30%, rgba(13,13,13,0) 55%, rgba(13,13,13,.85) 100%); }
+  .reel-tile > .reel-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform .4s; }
+  .reel-tile:hover > .reel-thumb { transform: scale(1.04); }
+  .reel-tile.has-thumb .reel-num { color: rgba(247,245,240,.85); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .reel-tile.has-thumb .reel-play { background: rgba(13,13,13,.35); }
+  .reel-tile:hover { transform: translateY(-4px); border-color: var(--hero-gold); }
+  .reel-tile > * { position: relative; z-index: 2; }
+  .reel-num { font-family: 'Playfair Display', Georgia, serif; font-size: 40px; font-weight: 900; color: rgba(200,169,106,.35); line-height: 1; }
+  .reel-play { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--hero-gold); display: flex; align-items: center; justify-content: center; align-self: center; }
+  .reel-play::after { content: ""; border-left: 14px solid var(--hero-gold); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+  .reel-cap { font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--hero-gold); }
+  .reel-cap b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--hero-fg); margin-top: 4px; }
+  .work-covers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+  .work-cover { border: 0; background: var(--paper-alt); color: var(--ink); cursor: pointer; padding: 12px 22px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-weight: 700; line-height: 1.2; transition: background .2s, color .2s; }
+  .work-cover .wc-count { display: none; }
+  .work-cover[aria-selected="true"] { background: var(--hero-bg); color: var(--hero-gold); }
+  .work-cover:hover { background: var(--gold); color: var(--hero-bg); }
+  .work-cover[aria-selected="true"]:hover { background: var(--hero-bg); color: var(--hero-gold); }
+  .work-cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .reel-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(13,13,13,.88); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .reel-modal[hidden] { display: none; }
+  .reel-box { position: relative; width: min(420px, 100%); height: min(760px, calc(100vh - 32px)); background: #fff; border: 1px solid var(--hero-gold); }
+  .reel-frame, .reel-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .reel-close { position: absolute; top: -14px; right: -14px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hero-gold); background: var(--hero-bg); color: var(--hero-gold); font-size: 26px; line-height: 1; cursor: pointer; }
+  @media (max-width: 480px) { .reel-close { top: 6px; right: 6px; } }
+  .reel-embed { aspect-ratio: 9 / 16; border: 1px solid rgba(184,154,94,.45); background: var(--hero-bg); overflow: hidden; }
+  .reel-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+  @media (max-width: 1100px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) {
+    .work-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
+    .work-grid > * { flex: 0 0 62%; scroll-snap-align: start; }
+    .work-covers { gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .work-cover { flex: 0 0 auto; white-space: nowrap; padding: 9px 11px; font-size: 13px; }
+    .work-tabs { gap: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .work-tab { white-space: nowrap; flex: 0 0 auto; }
+    .work-tab span { margin-left: 4px; }
+    .work-tab { font-size: 11px; letter-spacing: .1em; }
+  }
+  @media (max-width: 480px) {
+    nav { gap: 14px; }
+    .nav-links { overflow-x: auto; scrollbar-width: none; gap: 14px; flex-wrap: nowrap; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 18px; }
+    .nav-links::-webkit-scrollbar { display: none; }
+  }
+</style>
+
 <!-- NAV -->
 <nav id="nav">
   <a href="#" class="nav-logo">AJT</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#packages">Packages</a></li>
     <li><a href="#clients">Clients</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -872,6 +986,127 @@
     </div>
   </div>
 </section>
+
+<!-- NEW: WORK SAMPLES -->
+<section class="section" id="work">
+  <p class="section-label">Selected work</p>
+  <h2 class="section-heading">See the work.</h2>
+  <div class="section-divider"></div>
+  <p class="work-intro">A few reels we planned, shot and edited for clients. Pick a category, then tap a reel to watch it.</p>
+  <div class="work-covers" role="tablist" id="workTabs"></div>
+  <div class="work-grid" id="workGrid"></div>
+  <div class="reel-modal" id="reelModal" role="dialog" aria-modal="true" aria-label="Reel player" hidden>
+    <div class="reel-box"><button class="reel-close" type="button" aria-label="Close">&times;</button><div class="reel-frame" id="reelFrame"></div></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    // To add or change reels: paste the Instagram reel code (the part after /reel/) into the right list,
+    // and add its cover image as thumbs/<code>.webp (9:16).
+    var WORK = [
+      { name: 'Talking head', reels: ['DT5ZihODS2G', 'DXhPbr9DBRG', 'C7RqccvNdTG', 'DaQgdEZqmsx', 'DJXAhKsM3a2'] },
+      { name: 'Event coverage', reels: ['DGYRsPhMepF', 'DOyrsp2jZNj', 'DMLEQfKNQvl', 'DecAb6XsZro', 'DN8XRKgDSRd'] },
+      { name: 'Hype reels', reels: ['DL9_c9QoqE6', 'DMLNsuCopqA', 'DKcirzmtSPM', 'DcMHZ8PoT_f', 'DMIfhLRoRqW'] }
+    ].filter(function (c) { return c.reels.length; });
+    var tabs = document.getElementById('workTabs'), grid = document.getElementById('workGrid');
+    if (!tabs || !grid || !WORK.length) return;
+    var live = /github\.io$/.test(location.hostname);
+    function show(i) {
+      Array.prototype.forEach.call(tabs.children, function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      var c = WORK[i];
+      grid.innerHTML = c.reels.map(function (id, k) {
+        var url = 'https://www.instagram.com/reel/' + id + '/';
+        return '<a class="reel-tile has-thumb" href="' + url + '" target="_blank" rel="noopener" data-id="' + id + '" data-title="' + c.name + ' reel ' + (k + 1) + '"><img class="reel-thumb" src="thumbs/' + id + '.webp" alt="' + c.name + ' reel ' + (k + 1) + ' cover" loading="lazy"><span class="reel-num">0' + (k + 1) + '</span><span class="reel-play"></span><span class="reel-cap">' + c.name + '<b>' + (live ? 'Watch reel' : 'Watch on Instagram') + '</b></span></a>';
+      }).join('');
+    }
+    tabs.innerHTML = WORK.map(function (c, i) { return '<button class="work-cover" role="tab" type="button" data-i="' + i + '">' + '<span class="wc-text"><span class="wc-count">' + c.reels.length + ' reels</span><span class="wc-name">' + c.name + '</span></span></button>'; }).join('');
+    Array.prototype.forEach.call(tabs.children, function (b) { b.onclick = function () { show(+b.dataset.i); }; });
+    show(0);
+    // Pop-up player: on the live site, a reel plays in a pop-up on this page instead of opening Instagram.
+    var modal = document.getElementById('reelModal'), frame = document.getElementById('reelFrame'), lastTile = null;
+    function closeReel() { modal.hidden = true; frame.innerHTML = ''; document.body.style.overflow = ''; if (lastTile) lastTile.focus(); }
+    grid.addEventListener('click', function (e) {
+      var t = e.target.closest('.reel-tile');
+      if (!t || !live || !modal) return;
+      e.preventDefault(); lastTile = t;
+      frame.innerHTML = '<iframe src="https://www.instagram.com/reel/' + t.dataset.id + '/embed" allowfullscreen allow="autoplay; encrypted-media" title="' + t.dataset.title + '"></iframe>';
+      modal.hidden = false; document.body.style.overflow = 'hidden';
+      modal.querySelector('.reel-close').focus();
+    });
+    if (modal) {
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.reel-close')) closeReel(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeReel(); });
+    }
+  })();
+</script>
+
+<!-- NEW: HOW IT WORKS -->
+<section class="section" id="how">
+  <p class="section-label">How I help businesses</p>
+  <h2 class="section-heading">One shoot day,<br>a full month of content.</h2>
+  <div class="section-divider"></div>
+  <div class="how-grid">
+    <div>
+      <p class="how-intro">Doctors, clinics and wellness brands are great at what they do, but rarely have time to plan, film and post. I turn their expertise into content that builds trust and fills their calendar: strategy, shooting and editing, all in one place.</p>
+      <div class="who-tags"><span>Doctors &amp; surgeons</span><span>Clinics &amp; aesthetic centres</span><span>Therapists &amp; psychologists</span><span>Wellness brands &amp; coaches</span></div>
+      <div class="how-steps">
+        <div class="how-step"><small>Step 1</small><h3>Free call</h3><p>We talk about your goals, your patients and what makes you different.</p></div>
+        <div class="how-step"><small>Step 2</small><h3>Strategy &amp; scripts</h3><p>I build your content plan and write the scripts for your approval.</p></div>
+        <div class="how-step"><small>Step 3</small><h3>Shoot day</h3><p>One session of 2 to 3 hours gives a full month of reels.</p></div>
+        <div class="how-step"><small>Step 4</small><h3>Publish &amp; report</h3><p>Content goes live on schedule, and you get a short monthly report.</p></div>
+      </div>
+    </div>
+    <div class="month-cal" aria-label="Example month: one shoot day, twelve reels">
+      <div class="month-cal-head"><strong>One month with us</strong><small>1 SHOOT &rarr; 12 REELS</small></div>
+      <div class="mc-days"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+      <div class="mc-grid" id="mcGrid"></div>
+      <div class="mc-legend"><span style="--d:var(--hero-fg)">Shoot day</span><span style="--d:var(--hero-gold)">Reel goes live</span><span style="--d:transparent;--b:rgba(200,169,106,.8)">Script &amp; edit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW: PACKAGES -->
+<section class="section section-alt" id="packages">
+  <p class="section-label">Monthly packages</p>
+  <h2 class="section-heading">Two ways<br>to work together.</h2>
+  <div class="section-divider"></div>
+  <div class="packages-grid">
+    <div class="package-card dark">
+      <p class="package-tag">For experts on camera</p>
+      <h3 class="package-name">Strategy + Shoot</h3>
+      <div class="package-price">$600 <small>/ MONTH</small></div>
+      <ul><li>Content consulting and strategy</li><li>1 shooting session per month</li><li>12 talking-head reels, edited and ready to post</li></ul>
+      <p class="package-for">Best for doctors, therapists and experts who speak on camera.</p>
+      <a class="package-btn" href="https://wa.me/message/CTE4H7VMB7ICD1" target="_blank" rel="noopener">Start with this package</a>
+    </div>
+    <div class="package-card">
+      <p class="package-tag">For variety</p>
+      <h3 class="package-name">Content Mix</h3>
+      <div class="package-price">$500 <small>/ MONTH</small></div>
+      <ul><li>Content consulting</li><li>8 reels</li><li>4 carousels</li></ul>
+      <p class="package-for">Best for clinics and wellness brands that need variety.</p>
+      <a class="package-btn" href="https://wa.me/message/CTE4H7VMB7ICD1" target="_blank" rel="noopener">Start with this package</a>
+    </div>
+  </div>
+  <p class="packages-note">Both start with a 3-month plan. Ad spend is paid separately, directly to Meta. Meta ads management, event coverage and extra shoots can be added. Book a free 20-minute call on WhatsApp to choose the right one.</p>
+</section>
+
+<script>
+  (function () {
+    var g = document.getElementById('mcGrid'); if (!g) return;
+    var reels = [8,10,12,15,17,19,22,24,26,28,29,30], edit = [1,2,4,5,6], shoot = 3, h = '<div class="x"></div>';
+    for (var d = 1; d <= 30; d++) {
+      var c = '', l = '';
+      if (d === shoot) { c = 's'; l = 'Shoot'; }
+      else if (reels.indexOf(d) > -1) { c = 'r'; l = 'Reel ' + (reels.indexOf(d) + 1); }
+      else if (edit.indexOf(d) > -1) { c = 'k'; l = d < shoot ? 'Script' : 'Edit'; }
+      h += '<div class="' + c + '"><span>' + d + '</span><i>' + l + '</i></div>';
+    }
+    for (var i = 0; i < 4; i++) h += '<div class="x"></div>';
+    g.innerHTML = h;
+  })();
+</script>
 
 <!-- CLIENTS -->
 <section class="section" id="clients">
