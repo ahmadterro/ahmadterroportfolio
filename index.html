@@ -1016,7 +1016,7 @@
       var c = WORK[i];
       grid.innerHTML = c.reels.map(function (id, k) {
         var url = 'https://www.instagram.com/reel/' + id + '/';
-        return '<a class="reel-tile has-thumb" href="' + url + '" target="_blank" rel="noopener" data-id="' + id + '" data-title="' + c.name + ' reel ' + (k + 1) + '"><img class="reel-thumb" src="thumbs/' + id + '.webp" alt="' + c.name + ' reel ' + (k + 1) + ' cover" loading="lazy"><span class="reel-num">0' + (k + 1) + '</span><span class="reel-play"></span><span class="reel-cap">' + c.name + '<b>' + (live ? 'Watch reel' : 'Watch on Instagram') + '</b></span></a>';
+        return '<a class="reel-tile has-thumb" href="' + url + '" target="_blank" rel="noopener" data-id="' + id + '" data-title="' + c.name + ' reel ' + (k + 1) + '"><img class="reel-thumb" src="thumbs/' + id + '.webp?v=2" alt="' + c.name + ' reel ' + (k + 1) + ' cover" loading="lazy"><span class="reel-num">0' + (k + 1) + '</span><span class="reel-play"></span><span class="reel-cap">' + c.name + '<b>' + (live ? 'Watch reel' : 'Watch on Instagram') + '</b></span></a>';
       }).join('');
     }
     tabs.innerHTML = WORK.map(function (c, i) { return '<button class="work-cover" role="tab" type="button" data-i="' + i + '">' + '<span class="wc-text"><span class="wc-count">' + c.reels.length + ' reels</span><span class="wc-name">' + c.name + '</span></span></button>'; }).join('');
